@@ -1,1 +1,1 @@
-ls -ltu --group-directories-first --indicator-style=slash | awk 'NR>1 {if (NR>2) printf ","; printf "%s,", $NF}'
+ls -ltu --group-directories-first --indicator-style=slash | awk 'NR>1 {if (NR>2) printf ","; printf "%s", $NF}'
