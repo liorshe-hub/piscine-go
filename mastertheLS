@@ -1,0 +1,1 @@
+ls -ltur --group-directories-first --indicator-style=slash | awk 'NR>1 {printf "%s,", $9}'
