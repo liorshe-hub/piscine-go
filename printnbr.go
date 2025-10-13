@@ -19,8 +19,8 @@ func PrintNbr(n int) {
 	i := 0
 	x := n
 	for x != 0 {
-		d := x % 10       // may be negative
-		if d < 0 {        // make it positive without overflow
+		d := x % 10 // may be negative
+		if d < 0 {  // make it positive without overflow
 			d = -d
 		}
 		buf[i] = d
@@ -29,7 +29,7 @@ func PrintNbr(n int) {
 	}
 
 	// Digits as runes (avoids rune() casts entirely)
-	digitRune := [...]rune{'0','1','2','3','4','5','6','7','8','9'}
+	digitRune := [...]rune{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'}
 
 	// Print in reverse (most significant first)
 	for j := i - 1; j >= 0; j-- {
