@@ -22,8 +22,10 @@ func PrintNbr(n int) {
 		i++
 	}
 
-	// print digits in reverse order
+	// print digits in reverse
 	for j := i - 1; j >= 0; j-- {
-		z01.PrintRune('0' + digits[j])
+		d := digits[j]
+		var r rune = '0' + rune(d) // define rune variable here
+		z01.PrintRune(r)
 	}
 }
