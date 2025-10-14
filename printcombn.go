@@ -8,7 +8,7 @@ func PrintCombN(n int) {
 	}
 
 	// digit runes (avoid any rune() casts)
-	digits := [...]rune{'0','1','2','3','4','5','6','7','8','9'}
+	digits := [...]rune{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'}
 
 	// start with [0,1,2,...,n-1]
 	var a [10]int
