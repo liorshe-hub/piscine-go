@@ -2,50 +2,50 @@ package piscine
 
 import "github.com/01-edu/z01"
 
-func PrintNbrBase(n int, base string) {
+func PrintNbrBase(nbr int, base string) {
 	if !isValidBase(base) {
+		z01.PrintRune('N')
+		z01.PrintRune('V')
 		return
 	}
 
-	// Zero prints the first digit of the base.
-	if n == 0 {
+	if nbr == 0 {
 		z01.PrintRune(rune(base[0]))
 		return
 	}
 
-	// Print sign for negative numbers, but convert the algorithm
-	// to work entirely with a *negative* n to avoid MinInt overflow.
-	if n < 0 {
+	if nbr < 0 {
 		z01.PrintRune('-')
-		printNegInBase(n, base) // n is already negative
-	} else {
-		printNegInBase(-n, base) // make it negative safely
+		if nbr == -9223372036854775808 {
+			PrintNbrBase(-(nbr / len(base)), base)
+			z01.PrintRune(rune(base[-(nbr%len(base))]))
+			return
+		}
+		nbr = -nbr
 	}
-}
 
-// Works with n <= 0 to avoid overflow on -MinInt.
-// Prints recursively: higher digits first, then the last digit.
-func printNegInBase(n int, base string) {
 	baseLen := len(base)
-	if n <= -baseLen {
-		printNegInBase(n/baseLen, base)
+	var result []rune
+	for nbr > 0 {
+		result = append([]rune{rune(base[nbr%baseLen])}, result...)
+		nbr /= baseLen
 	}
-	// Since n is negative, n % baseLen is <= 0 in Go.
-	// Negate it to get a positive index into base.
-	digit := -(n % baseLen)
-	z01.PrintRune(rune(base[digit]))
+
+	for _, r := range result {
+		z01.PrintRune(r)
+	}
 }
 
 func isValidBase(base string) bool {
 	if len(base) < 2 {
 		return false
 	}
-	for i, c := range base {
-		if c == '+' || c == '-' {
+	for i := 0; i < len(base); i++ {
+		if base[i] == '+' || base[i] == '-' {
 			return false
 		}
-		for j, d := range base {
-			if i != j && c == d {
+		for j := i + 1; j < len(base); j++ {
+			if base[i] == base[j] {
 				return false
 			}
 		}
