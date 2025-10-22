@@ -18,7 +18,7 @@ func PrintNbrBase(nbr int, base string) {
 		z01.PrintRune('-')
 		if nbr == -9223372036854775808 {
 			PrintNbrBase(-(nbr / len(base)), base)
-			z01.PrintRune(rune(base[-(nbr%len(base))]))
+			z01.PrintRune(rune(base[-(nbr % len(base))]))
 			return
 		}
 		nbr = -nbr
@@ -27,7 +27,7 @@ func PrintNbrBase(nbr int, base string) {
 	baseLen := len(base)
 	var result []rune
 	for nbr > 0 {
-		result = append([]rune{rune(base[nbr % baseLen])}, result...)
+		result = append([]rune{rune(base[nbr%baseLen])}, result...)
 		nbr /= baseLen
 	}
 
