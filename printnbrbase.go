@@ -27,7 +27,7 @@ func PrintNbrBase(nbr int, base string) {
 	baseLen := len(base)
 	var result []rune
 	for nbr > 0 {
-		result = append([]rune{rune(base[nbr%baseLen])}, result...)
+		result = append([]rune{rune(base[nbr % baseLen])}, result...)
 		nbr /= baseLen
 	}
 
